@@ -26,7 +26,6 @@
     .khmer {
       font-family: 'Battambang', 'Inter', sans-serif;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -70,7 +69,7 @@
       </div>
     </div>
 
-    <!-- Desktop / Tablet Navigation -->
+    <!-- Navigation -->
     <nav class="bg-[#4a2c18] border-t border-white/10 overflow-x-auto">
       <div class="max-w-6xl mx-auto px-3 py-2 flex gap-2 min-w-max">
         <button onclick="switchTab('pos')" id="nav-pos" class="nav-btn tab-active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold khmer transition btn-tap">
@@ -83,7 +82,7 @@
           <i data-lucide="bar-chart-3" class="w-4 h-4"></i> ៣. សរុបប្រចាំថ្ងៃ
         </button>
         <button onclick="switchTab('menu')" id="nav-menu" class="nav-btn text-amber-100 hover:bg-white/10 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold khmer transition btn-tap">
-          <i data-lucide="cup-soda" class="w-4 h-4"></i> ៤. មុខទំនិញ
+          <i data-lucide="cup-soda" class="w-4 h-4"></i> ៤. មុខទំនិញ & ស្តុក
         </button>
         <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn text-amber-100 hover:bg-white/10 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold khmer transition btn-tap">
           <i data-lucide="help-circle" class="w-4 h-4"></i> ៥. របៀបប្រើ
@@ -109,8 +108,13 @@
               <input type="text" id="pos-search" oninput="renderPosMenu()" placeholder="ស្វែងរកឈ្មោះភេសជ្ជៈ..." class="text-sm border border-stone-300 rounded-xl px-3 py-2 w-full sm:w-56 focus:outline-none focus:border-amber-700 khmer">
             </div>
 
+            <!-- Category Filter Pills -->
+            <div id="pos-category-pills" class="flex gap-1.5 overflow-x-auto pb-2 mb-2">
+              <!-- Populated by JS -->
+            </div>
+
             <!-- Menu Grid -->
-            <div id="pos-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[55vh] overflow-y-auto pr-1">
+            <div id="pos-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[50vh] overflow-y-auto pr-1">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -129,23 +133,40 @@
 
         <!-- Right: Current Cart & Checkout (5 cols) -->
         <div class="lg:col-span-5">
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 sticky top-32 space-y-4">
-            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 sticky top-32 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
               <h2 class="text-base font-bold text-[#3b2212] khmer flex items-center gap-2">
                 <i data-lucide="receipt" class="w-5 h-5 text-amber-700"></i> បញ្ជីកុម្ម៉ង់បច្ចុប្បន្ន
               </h2>
               <button onclick="clearCart()" class="text-xs text-red-600 hover:bg-red-50 px-2.5 py-1 rounded-lg font-medium khmer">សម្អាត</button>
             </div>
 
+            <!-- Customer Phone Loyalty Box -->
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-[#4a2c18] khmer flex items-center gap-1.5">
+                  <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-700"></i> លេខទូរស័ព្ទភ្ញៀវប្រចាំ (សន្សំពិន្ទុ Free)
+                </label>
+                <span class="text-[11px] text-amber-800 khmer font-semibold">គ្រប់ <span id="loyalty-target-label">10</span> កែវ Free 1</span>
+              </div>
+              <div class="flex gap-1.5">
+                <input type="tel" id="customer-phone" oninput="checkCustomerLoyalty()" placeholder="បញ្ចូលលេខទូរស័ព្ទ (ឧ. 012345678)" class="flex-1 bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-sm font-semibold focus:outline-none focus:border-amber-700">
+                <button type="button" onclick="clearCustomerPhone()" class="px-2.5 py-1.5 text-xs bg-white border border-stone-300 rounded-lg text-stone-600 hover:bg-stone-100">×</button>
+              </div>
+              <div id="loyalty-status-box" class="hidden text-xs pt-1 khmer">
+                <!-- Dynamic loyalty status -->
+              </div>
+            </div>
+
             <!-- Cart Items -->
-            <div id="cart-items" class="space-y-2.5 min-h-[160px] max-h-[38vh] overflow-y-auto">
-              <div class="text-center py-10 text-stone-400 khmer text-sm">
+            <div id="cart-items" class="space-y-2 min-h-[140px] max-h-[34vh] overflow-y-auto">
+              <div class="text-center py-8 text-stone-400 khmer text-sm">
                 សូមចុចលើភេសជ្ជៈខាងឆ្វេងដើម្បីបញ្ចូល
               </div>
             </div>
 
             <!-- Discount & Payment Method -->
-            <div class="border-t border-stone-200 pt-3 space-y-3">
+            <div class="border-t border-stone-200 pt-3 space-y-2.5">
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">បញ្ចុះតម្លៃ ($)</label>
@@ -161,7 +182,7 @@
               </div>
 
               <!-- Totals -->
-              <div class="bg-amber-50/70 p-3 rounded-xl space-y-1.5 border border-amber-200/70">
+              <div class="bg-amber-50/70 p-3 rounded-xl space-y-1 border border-amber-200/70">
                 <div class="flex justify-between text-xs text-stone-600 khmer">
                   <span>សរុបរង (Subtotal):</span>
                   <span id="cart-subtotal" class="font-semibold">$0.00</span>
@@ -206,6 +227,7 @@
                 <option value="ទឹកដោះគោ">ទឹកដោះគោ (Milk)</option>
                 <option value="ស្ករ និងគ្រឿងផ្សំ">ស្ករ និងគ្រឿងផ្សំ (Sugar & Ingredients)</option>
                 <option value="កែវ និងទុយោ">កែវ ទុយោ និងថង់ (Cups & Packaging)</option>
+                <option value="ទឹកសុទ្ធ និងគ្រឿងកំប៉ុង">ទឹកសុទ្ធ និងគ្រឿងកំប៉ុង (Water & Cans)</option>
                 <option value="ទឹកកក">ទឹកកក (Ice)</option>
                 <option value="ភ្លើង និងទឹក">ភ្លើង និងទឹក (Electricity & Water)</option>
                 <option value="ប្រាក់ខែបុគ្គលិក">ប្រាក់ខែបុគ្គលិក (Salary)</option>
@@ -215,7 +237,7 @@
 
             <div>
               <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">បរិយាយលម្អិត</label>
-              <input type="text" id="exp-note" required placeholder="ឧ. ទិញគ្រាប់កាហ្វេ 2kg, ទឹកដោះគោខាប់ 1កេស..." class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm khmer focus:outline-none focus:border-amber-700">
+              <input type="text" id="exp-note" required placeholder="ឧ. ទិញគ្រាប់កាហ្វេ 2kg, ទឹកសុទ្ធ 5យួរ..." class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm khmer focus:outline-none focus:border-amber-700">
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
@@ -292,7 +314,7 @@
       <!-- Breakdown Details -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200">
-          <h3 class="text-sm font-bold text-[#3b2212] mb-3 khmer">សង្ខេបតាមប្រភេទទូទាត់ & ចំនួនកែវ</h3>
+          <h3 class="text-sm font-bold text-[#3b2212] mb-3 khmer">សង្ខេបតាមប្រភេទទូទាត់ & ចំនួនកែវ (រួមទាំង Free)</h3>
           <div id="sum-payment-breakdown" class="space-y-2 text-sm khmer">
             <!-- Populated by JS -->
           </div>
@@ -307,36 +329,40 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: MENU ITEMS ==================== -->
-    <section id="tab-menu" class="tab-section hidden space-y-4">
+    <!-- ==================== TAB 4: MENU & STOCK INVENTORY ==================== -->
+    <section id="tab-menu" class="tab-section hidden space-y-5">
+      
+      <!-- PART A: SELLING MENU ITEMS & EDITABLE CATEGORIES -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        
         <!-- Add / Edit Product -->
         <div class="md:col-span-5 bg-white p-4 rounded-2xl shadow-sm border border-stone-200 h-fit">
           <h2 class="text-base font-bold text-[#3b2212] mb-4 khmer flex items-center gap-2">
-            <i data-lucide="plus-square" class="w-5 h-5 text-amber-700"></i> បន្ថែមមុខទំនិញថ្មី
+            <i data-lucide="plus-square" class="w-5 h-5 text-amber-700"></i> បន្ថែម / កែប្រែមុខទំនិញលក់
           </h2>
           <form onsubmit="saveMenuItem(event)" class="space-y-3">
             <input type="hidden" id="menu-edit-id">
             <div>
-              <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">ឈ្មោះភេសជ្ជៈ</label>
-              <input type="text" id="menu-name" required placeholder="ឧ. កាហ្វេទឹកដោះគោទឹកកក / Iced Latte" class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm khmer focus:outline-none focus:border-amber-700">
+              <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">ឈ្មោះភេសជ្ជៈ ឬទំនិញ</label>
+              <input type="text" id="menu-name" required placeholder="ឧ. WATER, កាហ្វេទឹកដោះគោ..." class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm khmer focus:outline-none focus:border-amber-700">
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">តម្លៃលក់ ($)</label>
-                <input type="number" id="menu-price" required min="0.1" step="0.05" placeholder="1.50" class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-amber-700">
+                <input type="number" id="menu-price" required min="0.05" step="0.05" placeholder="1.25" class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-amber-700">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">ប្រភេទ</label>
-                <select id="menu-category" class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm bg-white khmer focus:outline-none focus:border-amber-700">
-                  <option value="កាហ្វេ">កាហ្វេ (Coffee)</option>
-                  <option value="តែ / ម៉ាត់ឆា">តែ / ម៉ាត់ឆា (Tea & Matcha)</option>
-                  <option value="ភេសជ្ជៈក្រឡុក">ភេសជ្ជៈក្រឡុក (Frappe)</option>
-                  <option value="សូដា / ផ្លែឈើ">សូដា / ផ្លែឈើ (Soda & Juice)</option>
-                  <option value="នំ / ផ្សេងៗ">នំ / ផ្សេងៗ (Snacks)</option>
-                </select>
+                <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">ប្រភេទ (អាចវាយថ្មី ឬជ្រើស)</label>
+                <input type="text" id="menu-category" list="category-options" required placeholder="ឧ. ទឹកសុទ្ធ, កាហ្វេ..." class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm bg-white khmer focus:outline-none focus:border-amber-700">
+                <datalist id="category-options">
+                  <option value="កាហ្វេ">
+                  <option value="តែ / ម៉ាត់ឆា">
+                  <option value="ទឹកសុទ្ធ">
+                  <option value="គ្រឿងកំប៉ុង">
+                  <option value="ភេសជ្ជៈក្រឡុក">
+                  <option value="សូដា / ផ្លែឈើ">
+                  <option value="នំ / ផ្សេងៗ">
+                </datalist>
               </div>
             </div>
 
@@ -350,7 +376,19 @@
             </div>
           </form>
 
-          <div class="mt-4 pt-4 border-t border-stone-100">
+          <!-- Quick Category Renamer -->
+          <div class="mt-4 pt-3 border-t border-stone-100 space-y-2">
+            <p class="text-xs font-bold text-stone-700 khmer">ប្តូរឈ្មោះប្រភេទទំនិញទាំងអស់ក្នុងក្រុមតែមួយ៖</p>
+            <div class="flex gap-1.5">
+              <select id="old-cat-select" class="flex-1 border border-stone-300 rounded-xl px-2.5 py-2 text-xs bg-white khmer">
+                <option value="">-- ជ្រើសប្រភេទចាស់ --</option>
+              </select>
+              <input type="text" id="new-cat-name" placeholder="ឈ្មោះប្រភេទថ្មី" class="flex-1 border border-stone-300 rounded-xl px-2.5 py-2 text-xs khmer">
+              <button type="button" onclick="renameCategory()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-xl text-xs font-bold khmer shrink-0">ប្តូរ</button>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-stone-100">
             <button onclick="seedDefaultMenu()" class="w-full text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 py-2.5 rounded-xl font-semibold khmer transition">
               + បញ្ចូលមុខទំនិញគំរូស្វ័យប្រវត្តិ (ប្រសិនបើបញ្ជីទទេ)
             </button>
@@ -361,13 +399,78 @@
         <div class="md:col-span-7 bg-white p-4 rounded-2xl shadow-sm border border-stone-200">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-base font-bold text-[#3b2212] khmer">បញ្ជីមុខទំនិញទាំងអស់ (<span id="menu-total-count">0</span>)</h2>
+            <span class="text-xs text-stone-500 khmer">ចុចខ្មៅដៃដើម្បីកែឈ្មោះ តម្លៃ ឬប្រភេទ</span>
           </div>
-          <div id="menu-manage-list" class="space-y-2 max-h-[60vh] overflow-y-auto">
+          <div id="menu-manage-list" class="space-y-2 max-h-[45vh] overflow-y-auto">
             <!-- Populated by JS -->
           </div>
         </div>
-
       </div>
+
+      <!-- PART B: STOCK / INVENTORY MANAGEMENT -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-5 bg-white p-4 rounded-2xl shadow-sm border border-stone-200 h-fit">
+          <h2 class="text-base font-bold text-[#3b2212] mb-1 khmer flex items-center gap-2">
+            <i data-lucide="package" class="w-5 h-5 text-emerald-700"></i> គ្រប់គ្រងស្តុកវត្ថុធាតុដើម & ទំនិញ
+          </h2>
+          <p class="text-xs text-stone-500 mb-3 khmer">កត់ត្រាចំនួនស្តុក កែវ គ្រាប់កាហ្វេ ទឹកសុទ្ធ គ្រឿងកំប៉ុង...</p>
+          
+          <form onsubmit="saveStockItem(event)" class="space-y-3">
+            <input type="hidden" id="stock-edit-id">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">ឈ្មោះស្តុក (កែវ / គ្រាប់កាហ្វេ / ទឹកសុទ្ធ...)</label>
+              <input type="text" id="stock-name" required placeholder="ឧ. កែវជ័រ 16oz, គ្រាប់កាហ្វេ, ទឹកសុទ្ធ, កូកាកូឡា..." class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm khmer focus:outline-none focus:border-emerald-700">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">ចំនួនស្តុកបច្ចុប្បន្ន</label>
+                <input type="number" id="stock-qty" required min="0" step="0.5" placeholder="100" class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-700">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1 khmer">ឯកតា (Unit)</label>
+                <input type="text" id="stock-unit" list="unit-options" required placeholder="កែវ / kg / ដប / កំប៉ុង" class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm khmer focus:outline-none focus:border-emerald-700">
+                <datalist id="unit-options">
+                  <option value="កែវ">
+                  <option value="kg">
+                  <option value="កញ្ចប់">
+                  <option value="ដប">
+                  <option value="យួរ">
+                  <option value="កំប៉ុង">
+                  <option value="កេស">
+                </datalist>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="submit" id="btn-save-stock" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow-sm khmer text-sm transition btn-tap">
+                រក្សាទុកក្នុងស្តុក
+              </button>
+              <button type="button" onclick="resetStockForm()" id="btn-cancel-stock" class="hidden bg-stone-200 text-stone-700 font-semibold px-4 py-3 rounded-xl text-sm khmer">
+                បោះបង់
+              </button>
+            </div>
+          </form>
+
+          <div class="mt-3 pt-3 border-t border-stone-100">
+            <button onclick="seedDefaultStock()" class="w-full text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 py-2.5 rounded-xl font-semibold khmer transition">
+              + បញ្ចូលបញ្ជីស្តុកគំរូ (កែវ, គ្រាប់កាហ្វេ, ទឹកសុទ្ធ, គ្រឿងកំប៉ុង)
+            </button>
+          </div>
+        </div>
+
+        <!-- Stock List -->
+        <div class="md:col-span-7 bg-white p-4 rounded-2xl shadow-sm border border-stone-200">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-[#3b2212] khmer">បញ្ជីស្តុកកំពុងមាន (<span id="stock-total-count">0</span> មុខ)</h2>
+            <span class="text-xs text-stone-500 khmer">ចុច + ឬ - ដើម្បីកាត់/បន្ថែមស្តុករហ័ស</span>
+          </div>
+          <div id="stock-manage-list" class="space-y-2 max-h-[45vh] overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ==================== TAB 5: USER GUIDE ==================== -->
@@ -382,34 +485,69 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">១. ការបង្កើតមុខទំនិញដំបូង (មុខទំនិញ)</h3>
-            <p class="text-stone-600">ចូលទៅកាន់ផ្ទាំង <b>«៤. មុខទំនិញ»</b> រួចវាយឈ្មោះភេសជ្ជៈ និងតម្លៃលក់ ($)។ អ្នកក៏អាចចុចប៊ូតុង <b>«បញ្ចូលមុខទំនិញគំរូស្វ័យប្រវត្តិ»</b> ដើម្បីទទួលបានម៉ឺនុយកាហ្វេជាមូលដ្ឋានភ្លាមៗ ហើយអាចកែប្រែតម្លៃតាមក្រោយបាន។</p>
+            <h3 class="font-bold text-[#4a2c18]">១. ការបង្កើតមុខទំនិញ កែប្រភេទ និងស្តុក</h3>
+            <p class="text-stone-600">ចូលទៅកាន់ផ្ទាំង <b>«៤. មុខទំនិញ & ស្តុក»</b>៖ អ្នកអាចវាយប្រភេទថ្មី (ដូចជា ទឹកសុទ្ធ, គ្រឿងកំប៉ុង) ឬកែឈ្មោះប្រភេទចាស់បានភ្លាមៗ។ ខាងក្រោមមានតារាងគ្រប់គ្រងស្តុក <b>កែវ, គ្រាប់កាហ្វេ, ទឹកសុទ្ធ, គ្រឿងកំប៉ុង</b> ដែលអាចចុច + ឬ - ដើម្បីបន្ថែម ឬដកស្តុកប្រើប្រាស់ប្រចាំថ្ងៃ។</p>
           </div>
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">២. ការកត់ត្រាការលក់ប្រចាំថ្ងៃ (ការលក់ប្រចាំថ្ងៃ)</h3>
-            <p class="text-stone-600">ចុចលើឈ្មោះភេសជ្ជៈដើម្បីបញ្ចូលក្នុងបញ្ជីកុម្ម៉ង់។ អ្នកអាចចុចប៊ូតុង <b>(+)</b> ឬ <b>(-)</b> ដើម្បីកែចំនួនកែវ បញ្ចូលការបញ្ចុះតម្លៃ ($) ជ្រើសរើសប្រភេទទូទាត់ (ABA/KHQR ឬ សាច់ប្រាក់) រួចចុច <b>«គិតលុយ និងរក្សាទុក»</b>។</p>
+            <h3 class="font-bold text-[#4a2c18]">២. ប៊ូតុង FREE និងការបញ្ជាក់ព័ត៌មាន</h3>
+            <p class="text-stone-600">ក្នុងបញ្ជីកុម្ម៉ង់ខាងស្តាំ ចុចប៊ូតុង <b>«FREE»</b> នៅលើភេសជ្ជៈណាមួយ រួចជ្រើសរើសមូលហេតុ (ឧ. ភ្ញៀវទិញគ្រប់ចំនួនដង, ម្ចាស់ហាង/បុគ្គលិក, ឬវាយព័ត៌មានបន្ថែម) តម្លៃកែវនោះនឹងក្លាយជា $0.00 ដោយស្វ័យប្រវត្តិ។</p>
           </div>
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">៣. ការកត់ត្រាចំណាយហាង (ចំណាយ)</h3>
-            <p class="text-stone-600">រាល់ពេលទិញគ្រាប់កាហ្វេ ទឹកដោះគោ ស្ករ ទឹកកក ឬបង់ថ្លៃទឹកភ្លើង និងប្រាក់ខែបុគ្គលិក សូមចូលផ្ទាំង <b>«២. ចំណាយ»</b> ជ្រើសរើសប្រភេទ បំពេញទឹកប្រាក់ ($) និងចុចរក្សាទុក។</p>
+            <h3 class="font-bold text-[#4a2c18]">៣. លេខទូរស័ព្ទភ្ញៀវប្រចាំ (សន្សំកែវ Free)</h3>
+            <p class="text-stone-600">បញ្ចូលលេខទូរស័ព្ទភ្ញៀវក្នុងប្រអប់ខាងលើបញ្ជីកុម្ម៉ង់ ប្រព័ន្ធនឹងបូកសន្សំចំនួនកែវដែលភ្ញៀវបានទិញ។ ពេលទិញគ្រប់ <b>១០ កែវ</b> ប្រព័ន្ធនឹងលោតដំណឹងឱ្យអ្នកចុចផ្តល់ Free ១ កែវជូនភ្ញៀវភ្លាមៗ។</p>
           </div>
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">៤. ការពិនិត្យរបាយការណ៍ប្រចាំថ្ងៃ (សរុបប្រចាំថ្ងៃ)</h3>
-            <p class="text-stone-600">ចូលផ្ទាំង <b>«៣. សរុបប្រចាំថ្ងៃ»</b> ប្រព័ន្ធនឹងបូកសរុបចំណូលលក់ ដកចំណាយប្រចាំថ្ងៃ និងបង្ហាញប្រាក់ចំណេញសុទ្ធដោយស្វ័យប្រវត្តិ ព្រមទាំងបែងចែកទឹកប្រាក់តាម ABA និងសាច់ប្រាក់។</p>
+            <h3 class="font-bold text-[#4a2c18]">៤. ចំណាយ និងរបាយការណ៍សរុបប្រចាំថ្ងៃ</h3>
+            <p class="text-stone-600">កត់ត្រាចំណាយក្នុងផ្ទាំង <b>«២. ចំណាយ»</b> រួចពិនិត្យចំណូល ចំណាយ ប្រាក់ចំណេញ និងចំនួនកែវ Free ក្នុងផ្ទាំង <b>«៣. សរុបប្រចាំថ្ងៃ»</b>។</p>
           </div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
-          <p class="font-bold">💡 គន្លឹះសម្រាប់ប្រើលើ iPad / Tablet / ទូរស័ព្ទ៖</p>
-          <p>បើកតំណភ្ជាប់ <b>https://polin-dy.github.io/coffee6/</b> ក្នុង Safari ឬ Chrome រួចចុច <b>Share → Add to Home Screen</b> ដើម្បីដាក់ Icon លើអេក្រង់ដូច App ពិតៗ និងបើកពេញអេក្រង់ងាយស្រួលចុច។</p>
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- FREE REASON MODAL -->
+  <div id="free-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 khmer">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
+        <h3 class="text-base font-bold text-[#3b2212] flex items-center gap-2">
+          <i data-lucide="gift" class="w-5 h-5 text-amber-600"></i> បញ្ជាក់ព័ត៌មានសម្រាប់ការ Free
+        </h3>
+        <button onclick="closeFreeModal()" class="text-stone-400 hover:text-stone-700 text-xl font-bold">×</button>
+      </div>
+
+      <p class="text-xs text-stone-600">មុខទំនិញ៖ <b id="free-modal-item-name" class="text-stone-900"></b></p>
+
+      <div class="space-y-2.5">
+        <label class="block text-xs font-bold text-stone-700">ជ្រើសរើសមូលហេតុ Free៖</label>
+        <select id="free-reason-select" onchange="toggleFreeCustomInput()" class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-amber-700">
+          <option value="ភ្ញៀវប្រចាំទិញគ្រប់ចំនួនដង (Loyalty)">ភ្ញៀវប្រចាំទិញគ្រប់ចំនួនដង (Loyalty)</option>
+          <option value="ម្ចាស់ហាង / បុគ្គលិកពិសា">ម្ចាស់ហាង / បុគ្គលិកពិសា</option>
+          <option value="ភ្ញៀវពិសេស / ទទួលភ្ញៀវ">ភ្ញៀវពិសេស / ទទួលភ្ញៀវ</option>
+          <option value="ប្រូម៉ូសិន / បើកហាង">ប្រូម៉ូសិន / បើកហាង</option>
+          <option value="ធ្វើខុសរូបមន្ត / ប្តូរជូនភ្ញៀវ">ធ្វើខុសរូបមន្ត / ប្តូរជូនភ្ញៀវ</option>
+          <option value="ផ្សេងៗ">ផ្សេងៗ (វាយព័ត៌មានខាងក្រោម)</option>
+        </select>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">ព័ត៌មានបន្ថែម / ឈ្មោះអ្នកទទួល (ស្រេចចិត្ត)៖</label>
+          <input type="text" id="free-reason-note" placeholder="ឧ. បងសុខា, គ្រប់ 10 កែវ..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-700">
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="confirmFreeItem()" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl text-sm transition btn-tap">
+          យល់ព្រមដាក់ Free ($0.00)
+        </button>
+        <button type="button" onclick="closeFreeModal()" class="px-4 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold rounded-xl text-sm">
+          បោះបង់
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-80 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm khmer flex items-center gap-2.5 transform translate-y-24 opacity-0 transition-all duration-300 z-50">
@@ -417,14 +555,13 @@
     <span id="toast-msg">រក្សាទុករួចរាល់</span>
   </div>
 
-  <!-- Firebase SDK (Compat for simple single-file GitHub Pages hosting) -->
+  <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
     // =========================================================================
     // 1. FIREBASE CONFIGURATION (COFFEE6)
-    // សូមប្តូរ databaseURL ខាងក្រោម ប្រសិនបើ URL របស់អ្នកមានតំបន់ផ្សេង (ឧ. asia-southeast1)
     // =========================================================================
     const firebaseConfig = {
       projectId: "coffee6-40eff",
@@ -437,11 +574,16 @@
     // =========================================================================
     // 2. STATE & CONSTANTS
     // =========================================================================
-    const EXCHANGE_RATE = 4100; // អត្រាប្តូរប្រាក់ 1$ = 4,100 ៛
+    const EXCHANGE_RATE = 4100;
+    const LOYALTY_TARGET = 10; // ទិញគ្រប់ 10 កែវ Free 1 កែវ
     let menuItems = {};
+    let stockItems = {};
     let salesData = {};
     let expensesData = {};
+    let customersData = {};
     let cart = [];
+    let selectedPosCategory = 'ALL';
+    let currentFreeCartIndex = null;
 
     function getTodayStr() {
       const now = new Date();
@@ -460,6 +602,7 @@
       document.getElementById('exp-date').value = todayStr;
       document.getElementById('exp-filter-date').value = todayStr;
       document.getElementById('summary-date').value = todayStr;
+      document.getElementById('loyalty-target-label').textContent = LOYALTY_TARGET;
 
       // Monitor Connection
       db.ref('.info/connected').on('value', (snap) => {
@@ -481,6 +624,12 @@
         renderMenuManageList();
       });
 
+      // Listen to Stock Items
+      db.ref('stock').on('value', (snap) => {
+        stockItems = snap.val() || {};
+        renderStockManageList();
+      });
+
       // Listen to Sales
       db.ref('sales').on('value', (snap) => {
         salesData = snap.val() || {};
@@ -493,6 +642,12 @@
         expensesData = snap.val() || {};
         renderExpenses();
         renderSummary();
+      });
+
+      // Listen to Customers (Loyalty)
+      db.ref('customers').on('value', (snap) => {
+        customersData = snap.val() || {};
+        checkCustomerLoyalty();
       });
     });
 
@@ -533,20 +688,40 @@
       return riel.toLocaleString('en-US') + ' ៛';
     }
 
+    function normalizePhone(raw) {
+      return (raw || '').replace(/[^0-9]/g, '');
+    }
+
     // =========================================================================
-    // 5. TAB 1: POS & CART LOGIC
+    // 5. TAB 1: POS, LOYALTY, FREE BUTTON & CART LOGIC
     // =========================================================================
     function renderPosMenu() {
       const grid = document.getElementById('pos-menu-grid');
+      const pillsContainer = document.getElementById('pos-category-pills');
       const keyword = document.getElementById('pos-search').value.toLowerCase().trim();
-      const entries = Object.entries(menuItems).filter(([_, item]) =>
-        item.name.toLowerCase().includes(keyword) || (item.category || '').toLowerCase().includes(keyword)
-      );
+
+      // Build Category Pills dynamically
+      const categories = ['ALL', ...new Set(Object.values(menuItems).map(i => i.category).filter(Boolean))];
+      pillsContainer.innerHTML = categories.map(cat => {
+        const isActive = selectedPosCategory === cat;
+        const label = cat === 'ALL' ? 'ទាំងអស់' : cat;
+        return `
+          <button onclick="selectPosCategory('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full text-xs font-semibold khmer shrink-0 transition ${isActive ? 'bg-[#4a2c18] text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      const entries = Object.entries(menuItems).filter(([_, item]) => {
+        const matchKeyword = item.name.toLowerCase().includes(keyword) || (item.category || '').toLowerCase().includes(keyword);
+        const matchCat = selectedPosCategory === 'ALL' || item.category === selectedPosCategory;
+        return matchKeyword && matchCat;
+      });
 
       if (entries.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full text-center py-8 text-stone-400 khmer text-sm">
-            មិនទាន់មានមុខទំនិញទេ។ សូមចូលទៅ <b>«៤. មុខទំនិញ»</b> ដើម្បីបង្កើតម៉ឺនុយ។
+            មិនមានមុខទំនិញត្រូវតាមការស្វែងរកទេ។
           </div>`;
         return;
       }
@@ -562,15 +737,29 @@
       `).join('');
     }
 
+    function selectPosCategory(cat) {
+      selectedPosCategory = cat;
+      renderPosMenu();
+    }
+
     function addToCart(itemId) {
       const item = menuItems[itemId];
       if (!item) return;
 
-      const existing = cart.find(c => c.id === itemId);
+      // Group normal items separately from Free items
+      const existing = cart.find(c => c.id === itemId && !c.isFree);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: itemId, name: item.name, price: Number(item.price), qty: 1 });
+        cart.push({
+          id: itemId,
+          name: item.name,
+          originalPrice: Number(item.price),
+          price: Number(item.price),
+          qty: 1,
+          isFree: false,
+          freeReason: ''
+        });
       }
       renderCart();
     }
@@ -583,34 +772,148 @@
       renderCart();
     }
 
+    // FREE BUTTON & MODAL LOGIC
+    function openFreeModal(index) {
+      const item = cart[index];
+      if (!item) return;
+
+      // If already Free, toggle back to paid price
+      if (item.isFree) {
+        item.isFree = false;
+        item.price = item.originalPrice;
+        item.freeReason = '';
+        renderCart();
+        showToast('បានដកការ Free ចេញវិញ');
+        return;
+      }
+
+      currentFreeCartIndex = index;
+      document.getElementById('free-modal-item-name').textContent = `${item.name} (x${item.qty})`;
+      document.getElementById('free-reason-note').value = '';
+
+      // Auto-select loyalty reason if customer phone is entered and eligible
+      const phone = normalizePhone(document.getElementById('customer-phone').value);
+      if (phone && customersData[phone] && (customersData[phone].points || 0) >= LOYALTY_TARGET) {
+        document.getElementById('free-reason-select').value = 'ភ្ញៀវប្រចាំទិញគ្រប់ចំនួនដង (Loyalty)';
+      }
+
+      const modal = document.getElementById('free-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFreeModal() {
+      const modal = document.getElementById('free-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentFreeCartIndex = null;
+    }
+
+    function toggleFreeCustomInput() {
+      const sel = document.getElementById('free-reason-select').value;
+      if (sel === 'ផ្សេងៗ') {
+        document.getElementById('free-reason-note').focus();
+      }
+    }
+
+    function confirmFreeItem() {
+      if (currentFreeCartIndex === null || !cart[currentFreeCartIndex]) return;
+      const reason = document.getElementById('free-reason-select').value;
+      const note = document.getElementById('free-reason-note').value.trim();
+      const fullReason = note ? `${reason} - ${note}` : reason;
+
+      cart[currentFreeCartIndex].isFree = true;
+      cart[currentFreeCartIndex].price = 0;
+      cart[currentFreeCartIndex].freeReason = fullReason;
+
+      closeFreeModal();
+      renderCart();
+      showToast('បានកំណត់ Free រួចរាល់!');
+    }
+
     function clearCart() {
       cart = [];
       document.getElementById('cart-discount').value = 0;
       renderCart();
     }
 
+    function clearCustomerPhone() {
+      document.getElementById('customer-phone').value = '';
+      checkCustomerLoyalty();
+    }
+
+    function checkCustomerLoyalty() {
+      const phone = normalizePhone(document.getElementById('customer-phone').value);
+      const box = document.getElementById('loyalty-status-box');
+
+      if (!phone || phone.length < 6) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.classList.remove('hidden');
+      const cust = customersData[phone];
+      const currentPoints = cust ? (cust.points || 0) : 0;
+      const totalBought = cust ? (cust.totalBought || 0) : 0;
+      const totalRedeemed = cust ? (cust.totalRedeemed || 0) : 0;
+
+      if (currentPoints >= LOYALTY_TARGET) {
+        box.innerHTML = `
+          <div class="p-2 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 flex items-center justify-between gap-2">
+            <span>🎉 <b>គ្រប់ ${currentPoints}/${LOYALTY_TARGET} កែវហើយ!</b> អាចចុច <b>FREE</b> ជូនភ្ញៀវបាន 1 កែវ</span>
+            <span class="text-[11px] bg-emerald-700 text-white px-2 py-0.5 rounded-full shrink-0">Free រួច៖ ${totalRedeemed}</span>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="flex items-center justify-between text-amber-900 bg-white/80 px-2.5 py-1.5 rounded-lg border border-amber-200">
+            <span>ភ្ញៀវសន្សំបាន៖ <b class="text-emerald-700">${currentPoints} / ${LOYALTY_TARGET} កែវ</b> (ទិញសរុប ${totalBought} កែវ)</span>
+            <span class="text-[11px] text-stone-500">នៅខ្វះ ${LOYALTY_TARGET - currentPoints} កែវ</span>
+          </div>
+        `;
+      }
+    }
+
     function renderCart() {
       const container = document.getElementById('cart-items');
       if (cart.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 text-stone-400 khmer text-sm">សូមចុចលើភេសជ្ជៈខាងឆ្វេងដើម្បីបញ្ចូល</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-stone-400 khmer text-sm">សូមចុចលើភេសជ្ជៈខាងឆ្វេងដើម្បីបញ្ចូល</div>`;
         updateCartSummary();
         return;
       }
 
       container.innerHTML = cart.map((item, idx) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-          <div class="flex-1 min-w-0">
-            <p class="font-bold text-sm text-stone-800 truncate khmer">${item.name}</p>
-            <p class="text-xs text-stone-500">${formatUSD(item.price)} × ${item.qty} = <b class="text-stone-800">${formatUSD(item.price * item.qty)}</b></p>
+        <div class="p-2.5 rounded-xl border ${item.isFree ? 'bg-amber-50 border-amber-300' : 'bg-stone-50 border-stone-200'} space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="font-bold text-sm text-stone-800 truncate khmer">${item.name}</p>
+                ${item.isFree ? `<span class="text-[10px] font-bold bg-amber-600 text-white px-1.5 py-0.5 rounded">FREE</span>` : ''}
+              </div>
+              <p class="text-xs text-stone-500">
+                ${item.isFree 
+                  ? `<span class="line-through">${formatUSD(item.originalPrice)}</span> → <b class="text-amber-700">$0.00</b>` 
+                  : `${formatUSD(item.price)} × ${item.qty} = <b class="text-stone-800">${formatUSD(item.price * item.qty)}</b>`}
+              </p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="openFreeModal(${idx})" class="px-2 h-8 rounded-lg text-xs font-bold border transition btn-tap ${item.isFree ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-amber-800 border-amber-300 hover:bg-amber-50'}" title="កំណត់ Free">
+                FREE
+              </button>
+              <button onclick="updateQty(${idx}, -1)" class="w-7 h-8 rounded-lg bg-white border border-stone-300 font-bold text-stone-700 hover:bg-stone-100 btn-tap">-</button>
+              <span class="w-5 text-center font-bold text-sm">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="w-7 h-8 rounded-lg bg-[#4a2c18] text-white font-bold hover:bg-[#3b2212] btn-tap">+</button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="updateQty(${idx}, -1)" class="w-8 h-8 rounded-lg bg-white border border-stone-300 font-bold text-stone-700 hover:bg-stone-100 btn-tap">-</button>
-            <span class="w-6 text-center font-bold text-sm">${item.qty}</span>
-            <button onclick="updateQty(${idx}, 1)" class="w-8 h-8 rounded-lg bg-[#4a2c18] text-white font-bold hover:bg-[#3b2212] btn-tap">+</button>
-          </div>
+          ${item.isFree && item.freeReason ? `
+            <div class="text-[11px] text-amber-900 bg-amber-100/80 px-2 py-1 rounded-lg khmer flex items-center gap-1">
+              <i data-lucide="gift" class="w-3 h-3 shrink-0"></i> ${item.freeReason}
+            </div>
+          ` : ''}
         </div>
       `).join('');
 
+      lucide.createIcons();
       updateCartSummary();
     }
 
@@ -638,13 +941,18 @@
       const discount = Math.min(subtotal, Math.max(0, parseFloat(document.getElementById('cart-discount').value) || 0));
       const total = subtotal - discount;
       const payment = document.getElementById('cart-payment').value;
+      const phone = normalizePhone(document.getElementById('customer-phone').value);
       const now = new Date();
       const timeStr = now.toTimeString().slice(0, 5);
+
+      const paidCups = cart.filter(i => !i.isFree).reduce((sum, i) => sum + i.qty, 0);
+      const freeCups = cart.filter(i => i.isFree).reduce((sum, i) => sum + i.qty, 0);
 
       const orderRecord = {
         date: todayStr,
         time: timeStr,
         timestamp: Date.now(),
+        customerPhone: phone || '',
         items: cart,
         subtotal: Number(subtotal.toFixed(2)),
         discount: Number(discount.toFixed(2)),
@@ -654,8 +962,29 @@
 
       db.ref('sales').push(orderRecord)
         .then(() => {
+          // Update Customer Loyalty Points if phone is entered
+          if (phone && phone.length >= 6) {
+            const cust = customersData[phone] || { points: 0, totalBought: 0, totalRedeemed: 0 };
+            let newPoints = (cust.points || 0) + paidCups;
+            let newRedeemed = cust.totalRedeemed || 0;
+
+            if (freeCups > 0 && newPoints >= LOYALTY_TARGET) {
+              newPoints = Math.max(0, newPoints - (LOYALTY_TARGET * freeCups));
+              newRedeemed += freeCups;
+            }
+
+            db.ref(`customers/${phone}`).set({
+              phone,
+              points: newPoints,
+              totalBought: (cust.totalBought || 0) + paidCups,
+              totalRedeemed: newRedeemed,
+              lastVisit: todayStr
+            });
+          }
+
           showToast('រក្សាទុកការលក់ជោគជ័យ!');
           clearCart();
+          clearCustomerPhone();
         })
         .catch(err => {
           alert('មានបញ្ហាក្នុងការរក្សាទុក៖ ' + err.message);
@@ -676,13 +1005,18 @@
       }
 
       list.innerHTML = todayOrders.map(([id, order]) => {
-        const itemsText = (order.items || []).map(i => `${i.name} (x${i.qty})`).join(', ');
+        const itemsText = (order.items || []).map(i => {
+          if (i.isFree) return `${i.name} (x${i.qty} FREE: ${i.freeReason || ''})`;
+          return `${i.name} (x${i.qty})`;
+        }).join(', ');
+
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-stone-200 bg-stone-50/50 text-xs">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="font-bold text-stone-700">${order.time || ''}</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold khmer">${order.payment}</span>
+                ${order.customerPhone ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-semibold">📞 ${order.customerPhone}</span>` : ''}
                 ${order.discount > 0 ? `<span class="text-red-500 khmer">បញ្ចុះ ${formatUSD(order.discount)}</span>` : ''}
               </div>
               <p class="text-stone-600 truncate mt-1 khmer">${itemsText}</p>
@@ -793,16 +1127,19 @@
       profitEl.className = `text-2xl font-bold mt-1 ${netProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
       document.getElementById('sum-profit-khr').textContent = formatKHR(netProfit);
 
-      // Payment & Cup Count Breakdown
       let abaTotal = 0;
       let cashTotal = 0;
-      let totalCups = 0;
+      let totalPaidCups = 0;
+      let totalFreeCups = 0;
 
       daySales.forEach(s => {
         if ((s.payment || '').includes('ABA')) abaTotal += Number(s.total || 0);
         else cashTotal += Number(s.total || 0);
 
-        (s.items || []).forEach(i => totalCups += Number(i.qty || 0));
+        (s.items || []).forEach(i => {
+          if (i.isFree) totalFreeCups += Number(i.qty || 0);
+          else totalPaidCups += Number(i.qty || 0);
+        });
       });
 
       document.getElementById('sum-payment-breakdown').innerHTML = `
@@ -811,8 +1148,12 @@
           <span class="font-bold">${daySales.length} វិក្កយបត្រ</span>
         </div>
         <div class="flex justify-between py-2 border-b border-stone-100">
-          <span class="text-stone-600">ចំនួនកែវ/មុខទំនិញលក់បាន៖</span>
-          <span class="font-bold">${totalCups} កែវ</span>
+          <span class="text-stone-600">ចំនួនកែវលក់បាន (គិតលុយ)៖</span>
+          <span class="font-bold">${totalPaidCups} កែវ</span>
+        </div>
+        <div class="flex justify-between py-2 border-b border-stone-100">
+          <span class="text-stone-600">ចំនួនកែវ Free ជូនភ្ញៀវ/ហាង៖</span>
+          <span class="font-bold text-amber-700">${totalFreeCups} កែវ</span>
         </div>
         <div class="flex justify-between py-2 border-b border-stone-100">
           <span class="text-stone-600">ទទួលតាម ABA / KHQR៖</span>
@@ -824,7 +1165,6 @@
         </div>
       `;
 
-      // Expense Category Breakdown
       const expByCat = {};
       dayExpenses.forEach(e => {
         expByCat[e.category] = (expByCat[e.category] || 0) + Number(e.amount || 0);
@@ -844,16 +1184,16 @@
     }
 
     // =========================================================================
-    // 8. TAB 4: MENU MANAGEMENT LOGIC
+    // 8. TAB 4: MENU & CATEGORY MANAGEMENT LOGIC
     // =========================================================================
     function saveMenuItem(e) {
       e.preventDefault();
       const editId = document.getElementById('menu-edit-id').value;
       const name = document.getElementById('menu-name').value.trim();
       const price = parseFloat(document.getElementById('menu-price').value);
-      const category = document.getElementById('menu-category').value;
+      const category = document.getElementById('menu-category').value.trim();
 
-      if (!name || isNaN(price) || price <= 0) return;
+      if (!name || isNaN(price) || price <= 0 || !category) return;
 
       const payload = { name, price: Number(price.toFixed(2)), category };
 
@@ -889,6 +1229,29 @@
       document.getElementById('btn-cancel-menu').classList.add('hidden');
     }
 
+    function renameCategory() {
+      const oldCat = document.getElementById('old-cat-select').value;
+      const newCat = document.getElementById('new-cat-name').value.trim();
+      if (!oldCat || !newCat) {
+        showToast('សូមជ្រើសប្រភេទចាស់ និងវាយឈ្មោះប្រភេទថ្មី!');
+        return;
+      }
+
+      const updates = {};
+      Object.entries(menuItems).forEach(([id, item]) => {
+        if (item.category === oldCat) {
+          updates[`menu/${id}/category`] = newCat;
+        }
+      });
+
+      if (Object.keys(updates).length > 0) {
+        db.ref().update(updates).then(() => {
+          document.getElementById('new-cat-name').value = '';
+          showToast(`បានប្តូរ "${oldCat}" ទៅជា "${newCat}" រួចរាល់!`);
+        });
+      }
+    }
+
     function deleteMenuItem(id) {
       if (confirm('តើអ្នកចង់លុបភេសជ្ជៈនេះចេញពីម៉ឺនុយមែនទេ?')) {
         db.ref(`menu/${id}`).remove().then(() => showToast('បានលុបមុខទំនិញរួចរាល់'));
@@ -899,6 +1262,12 @@
       const list = document.getElementById('menu-manage-list');
       const entries = Object.entries(menuItems);
       document.getElementById('menu-total-count').textContent = entries.length;
+
+      // Update old category dropdown & datalist
+      const existingCats = [...new Set(entries.map(([_, i]) => i.category).filter(Boolean))];
+      const oldSelect = document.getElementById('old-cat-select');
+      oldSelect.innerHTML = `<option value="">-- ជ្រើសប្រភេទចាស់ --</option>` +
+        existingCats.map(c => `<option value="${c}">${c}</option>`).join('');
 
       if (entries.length === 0) {
         list.innerHTML = `<p class="text-sm text-stone-400 text-center py-8 khmer">មិនទាន់មានមុខទំនិញនៅឡើយទេ</p>`;
@@ -929,16 +1298,121 @@
       const defaults = [
         { name: 'កាហ្វេខ្មៅទឹកកក (Iced Americano)', price: 1.25, category: 'កាហ្វេ' },
         { name: 'កាហ្វេទឹកដោះគោទឹកកក (Iced Latte)', price: 1.50, category: 'កាហ្វេ' },
-        { name: 'កាហ្វេទឹកដោះគោខាប់ (Iced Condensed Milk Coffee)', price: 1.25, category: 'កាហ្វេ' },
-        { name: 'កាពូឈីណូ (Cappuccino)', price: 1.75, category: 'កាហ្វេ' },
         { name: 'ម៉ាត់ឆាឡាតេ (Matcha Latte)', price: 1.75, category: 'តែ / ម៉ាត់ឆា' },
-        { name: 'តែបៃតងទឹកដោះគោ (Thai Green Tea)', price: 1.25, category: 'តែ / ម៉ាត់ឆា' },
-        { name: 'តែក្រូចឆ្មារទឹកកក (Iced Lemon Tea)', price: 1.25, category: 'តែ / ម៉ាត់ឆា' },
-        { name: 'ផាសិនសូដា (Passion Soda)', price: 1.50, category: 'សូដា / ផ្លែឈើ' }
+        { name: 'ទឹកសុទ្ធ (Pure Water)', price: 0.25, category: 'ទឹកសុទ្ធ' },
+        { name: 'កូកាកូឡា / ភេសជ្ជៈកំប៉ុង (Canned Drink)', price: 0.75, category: 'គ្រឿងកំប៉ុង' }
       ];
 
       Promise.all(defaults.map(item => db.ref('menu').push(item)))
-        .then(() => showToast('បានបញ្ចូលម៉ឺនុយគំរូ ៨ មុខរួចរាល់!'));
+        .then(() => showToast('បានបញ្ចូលម៉ឺនុយគំរូរួចរាល់!'));
+    }
+
+    // =========================================================================
+    // 9. TAB 4B: STOCK INVENTORY LOGIC
+    // =========================================================================
+    function saveStockItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('stock-edit-id').value;
+      const name = document.getElementById('stock-name').value.trim();
+      const qty = parseFloat(document.getElementById('stock-qty').value);
+      const unit = document.getElementById('stock-unit').value.trim();
+
+      if (!name || isNaN(qty) || qty < 0 || !unit) return;
+
+      const payload = { name, qty: Number(qty), unit, updatedAt: todayStr };
+
+      if (editId) {
+        db.ref(`stock/${editId}`).update(payload).then(() => {
+          showToast('កែប្រែស្តុករួចរាល់!');
+          resetStockForm();
+        });
+      } else {
+        db.ref('stock').push(payload).then(() => {
+          showToast('បន្ថែមស្តុកថ្មីរួចរាល់!');
+          resetStockForm();
+        });
+      }
+    }
+
+    function adjustStockQty(id, delta) {
+      const item = stockItems[id];
+      if (!item) return;
+      const newQty = Math.max(0, Number(item.qty || 0) + delta);
+      db.ref(`stock/${id}`).update({ qty: newQty, updatedAt: todayStr });
+    }
+
+    function editStockItem(id) {
+      const item = stockItems[id];
+      if (!item) return;
+      document.getElementById('stock-edit-id').value = id;
+      document.getElementById('stock-name').value = item.name;
+      document.getElementById('stock-qty').value = item.qty;
+      document.getElementById('stock-unit').value = item.unit;
+      document.getElementById('btn-save-stock').textContent = 'ធ្វើបច្ចុប្បន្នភាពស្តុក';
+      document.getElementById('btn-cancel-stock').classList.remove('hidden');
+    }
+
+    function resetStockForm() {
+      document.getElementById('stock-edit-id').value = '';
+      document.getElementById('stock-name').value = '';
+      document.getElementById('stock-qty').value = '';
+      document.getElementById('stock-unit').value = '';
+      document.getElementById('btn-save-stock').textContent = 'រក្សាទុកក្នុងស្តុក';
+      document.getElementById('btn-cancel-stock').classList.add('hidden');
+    }
+
+    function deleteStockItem(id) {
+      if (confirm('តើអ្នកចង់លុបមុខស្តុកនេះចេញមែនទេ?')) {
+        db.ref(`stock/${id}`).remove().then(() => showToast('បានលុបស្តុករួចរាល់'));
+      }
+    }
+
+    function renderStockManageList() {
+      const list = document.getElementById('stock-manage-list');
+      const entries = Object.entries(stockItems);
+      document.getElementById('stock-total-count').textContent = entries.length;
+
+      if (entries.length === 0) {
+        list.innerHTML = `<p class="text-sm text-stone-400 text-center py-8 khmer">មិនទាន់មានទិន្នន័យស្តុកទេ (កែវ, គ្រាប់កាហ្វេ, ទឹកសុទ្ធ...)</p>`;
+        return;
+      }
+
+      list.innerHTML = entries.map(([id, item]) => {
+        const isLow = Number(item.qty) <= 5;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${isLow ? 'border-red-200 bg-red-50/40' : 'border-stone-200 bg-stone-50/60'}">
+            <div>
+              <p class="font-bold text-sm text-stone-800 khmer">${item.name}</p>
+              <p class="text-xs ${isLow ? 'text-red-600 font-bold' : 'text-stone-500'} khmer">
+                នៅសល់៖ <b>${item.qty} ${item.unit}</b> ${isLow ? '(ជិតអស់ស្តុក!)' : ''}
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="adjustStockQty('${id}', -1)" class="w-8 h-8 rounded-lg bg-white border border-stone-300 font-bold text-red-600 hover:bg-red-50 btn-tap" title="ដកស្តុក 1">-1</button>
+              <button onclick="adjustStockQty('${id}', 1)" class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 btn-tap" title="បន្ថែមស្តុក 1">+1</button>
+              <button onclick="editStockItem('${id}')" class="p-2 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-amber-700 ml-1">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteStockItem('${id}')" class="p-2 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-red-600">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function seedDefaultStock() {
+      const defaults = [
+        { name: 'កែវជ័រ (Cups 16oz/22oz)', qty: 200, unit: 'កែវ', updatedAt: todayStr },
+        { name: 'គ្រាប់កាហ្វេ (Coffee Beans)', qty: 5, unit: 'kg', updatedAt: todayStr },
+        { name: 'ទឹកសុទ្ធ (Pure Water)', qty: 24, unit: 'ដប', updatedAt: todayStr },
+        { name: 'គ្រឿងកំប៉ុង (Canned Drinks)', qty: 24, unit: 'កំប៉ុង', updatedAt: todayStr }
+      ];
+
+      Promise.all(defaults.map(item => db.ref('stock').push(item)))
+        .then(() => showToast('បានបញ្ចូលស្តុកគំរូ ៤ មុខរួចរាល់!'));
     }
   </script>
 </body>
