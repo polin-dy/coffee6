@@ -123,7 +123,7 @@
           <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200">
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-sm font-bold text-stone-700 khmer">ប្រវត្តិលក់ថ្ងៃនេះ (<span id="today-order-count">0</span> វិក្កយបត្រ)</h3>
-              <span class="text-xs text-stone-500 khmer">ចុចធុងសំរាមដើម្បីលុប</span>
+              <span class="text-xs text-stone-500 khmer flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> ត្រូវការ PIN ដើម្បីលុប</span>
             </div>
             <div id="today-orders-list" class="space-y-2 max-h-64 overflow-y-auto">
               <p class="text-sm text-stone-400 text-center py-4 khmer">មិនទាន់មានទិន្នន័យលក់សម្រាប់ថ្ងៃនេះទេ</p>
@@ -145,7 +145,7 @@
             <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
               <div class="flex items-center justify-between">
                 <label class="text-xs font-bold text-[#4a2c18] khmer flex items-center gap-1.5">
-                  <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-700"></i> លេខទូរស័ព្ទភ្ញៀវប្រចាំ (សន្សំពិន្ទុ Free)
+                  <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-700"></i> លេខទូរស័ព្ទភ្ញៀវប្រចាំ
                 </label>
                 <span class="text-[11px] text-amber-800 khmer font-semibold">គ្រប់ <span id="loyalty-target-label">10</span> កែវ Free 1</span>
               </div>
@@ -329,8 +329,35 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: MENU & STOCK INVENTORY ==================== -->
+    <!-- ==================== TAB 4: MENU, STOCK & SETTINGS ==================== -->
     <section id="tab-menu" class="tab-section hidden space-y-5">
+
+      <!-- SETTINGS BAR: LOYALTY FREE TARGET & DELETE PIN -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex items-end gap-2">
+          <div class="flex-1">
+            <label class="block text-xs font-bold text-[#3b2212] mb-1 khmer flex items-center gap-1.5">
+              <i data-lucide="gift" class="w-4 h-4 text-amber-600"></i> ចំនួនកែវសន្សំដើម្បីទទួលបាន Free 1 កែវ
+            </label>
+            <input type="number" id="setting-loyalty-target" min="1" step="1" value="10" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-700">
+          </div>
+          <button onclick="saveLoyaltyTarget()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-sm khmer btn-tap">
+            រក្សាទុក
+          </button>
+        </div>
+
+        <div class="flex items-end gap-2">
+          <div class="flex-1">
+            <label class="block text-xs font-bold text-[#3b2212] mb-1 khmer flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-4 h-4 text-stone-700"></i> លេខកូដ PIN សម្រាប់លុបប្រវត្តិលក់ថ្ងៃនេះ (លំនាំដើម: 1234)
+            </label>
+            <input type="password" id="setting-delete-pin" maxlength="8" placeholder="បញ្ចូល PIN ថ្មី..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-700">
+          </div>
+          <button onclick="saveDeletePin()" class="bg-[#4a2c18] hover:bg-[#3b2212] text-white font-bold px-4 py-2 rounded-xl text-sm khmer btn-tap">
+            ប្តូរ PIN
+          </button>
+        </div>
+      </div>
       
       <!-- PART A: SELLING MENU ITEMS & CATEGORY MANAGER -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -357,6 +384,18 @@
                   <select id="menu-category" required class="w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm bg-white khmer focus:outline-none focus:border-amber-700">
                     <!-- Populated dynamically by JS -->
                   </select>
+                </div>
+              </div>
+
+              <!-- Auto-deduct Stock Link -->
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <p class="text-[11px] font-bold text-emerald-900 khmer">ភ្ជាប់កាត់ស្តុកស្វ័យប្រវត្តិពេលលក់ (ស្រេចចិត្ត)៖</p>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <select id="menu-stock-link" class="col-span-2 border border-emerald-300 rounded-lg px-2 py-1.5 text-xs bg-white khmer focus:outline-none focus:border-emerald-700">
+                    <option value="">-- មិនកាត់ស្តុក --</option>
+                    <!-- Populated by JS -->
+                  </select>
+                  <input type="number" id="menu-stock-deduct" min="0" step="0.1" value="1" placeholder="ចំនួន" class="border border-emerald-300 rounded-lg px-2 py-1.5 text-xs bg-white font-semibold focus:outline-none focus:border-emerald-700" title="ចំនួនកាត់ស្តុកក្នុង 1 កែវ/ដប">
                 </div>
               </div>
 
@@ -401,9 +440,9 @@
         <div class="md:col-span-7 bg-white p-4 rounded-2xl shadow-sm border border-stone-200">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-base font-bold text-[#3b2212] khmer">បញ្ជីមុខទំនិញទាំងអស់ (<span id="menu-total-count">0</span>)</h2>
-            <span class="text-xs text-stone-500 khmer">ចុចខ្មៅដៃដើម្បីកែឈ្មោះ តម្លៃ ឬប្រភេទ</span>
+            <span class="text-xs text-stone-500 khmer">ចុចខ្មៅដៃដើម្បីកែឈ្មោះ តម្លៃ ឬភ្ជាប់ស្តុក</span>
           </div>
-          <div id="menu-manage-list" class="space-y-2 max-h-[48vh] overflow-y-auto">
+          <div id="menu-manage-list" class="space-y-2 max-h-[54vh] overflow-y-auto">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -486,23 +525,23 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">១. ការបង្កើតមុខទំនិញ កែប្រភេទ និងស្តុក</h3>
-            <p class="text-stone-600">ចូលទៅកាន់ផ្ទាំង <b>«៤. មុខទំនិញ & ស្តុក»</b>៖ ប្រើប្រអប់ <b>«បញ្ចូលប្រភេទថ្មី»</b> ដើម្បីបង្កើតប្រភេទថ្មី ឬជ្រើសប្រភេទចាស់នៅខាងឆ្វេងដើម្បីកែឈ្មោះ។ ខាងក្រោមមានតារាងគ្រប់គ្រងស្តុក <b>កែវ, គ្រាប់កាហ្វេ, ទឹកសុទ្ធ, គ្រឿងកំប៉ុង</b>។</p>
+            <h3 class="font-bold text-[#4a2c18]">១. កាត់ស្តុកស្វ័យប្រវត្តិពេលលក់</h3>
+            <p class="text-stone-600">ចូលផ្ទាំង <b>«៤. មុខទំនិញ & ស្តុក»</b> បង្កើតស្តុកជាមុនសិន (ឧ. ទឹកសុទ្ធ, កែវជ័រ)។ បន្ទាប់មកពេលបន្ថែម ឬកែមុខទំនិញលក់ សូមជ្រើសឈ្មោះស្តុកក្នុងប្រអប់ <b>«ភ្ជាប់កាត់ស្តុកស្វ័យប្រវត្តិ»</b> រាល់ពេលចុចគិតលុយ ប្រព័ន្ធនឹងកាត់ស្តុកឱ្យស្វ័យប្រវត្តិ។</p>
           </div>
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">២. ប៊ូតុង FREE និងការបញ្ជាក់ព័ត៌មាន</h3>
-            <p class="text-stone-600">ក្នុងបញ្ជីកុម្ម៉ង់ខាងស្តាំ ចុចប៊ូតុង <b>«FREE»</b> នៅលើភេសជ្ជៈណាមួយ រួចជ្រើសរើសមូលហេតុ (ឧ. ភ្ញៀវទិញគ្រប់ចំនួនដង, ម្ចាស់ហាង/បុគ្គលិក, ឬវាយព័ត៌មានបន្ថែម) តម្លៃកែវនោះនឹងក្លាយជា $0.00 ដោយស្វ័យប្រវត្តិ។</p>
+            <h3 class="font-bold text-[#4a2c18]">២. ប្តូរចំនួនកែវ Free (Loyalty)</h3>
+            <p class="text-stone-600">នៅខាងលើផ្ទាំង <b>«៤. មុខទំនិញ & ស្តុក»</b> អ្នកអាចកែលេខកែវសន្សំដើម្បីទទួលបាន Free 1 កែវ (ឧ. 5, 8 ឬ 10 កែវ) ហើយចុចរក្សាទុក។</p>
           </div>
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">៣. លេខទូរស័ព្ទភ្ញៀវប្រចាំ (សន្សំកែវ Free)</h3>
-            <p class="text-stone-600">បញ្ចូលលេខទូរស័ព្ទភ្ញៀវក្នុងប្រអប់ខាងលើបញ្ជីកុម្ម៉ង់ ប្រព័ន្ធនឹងបូកសន្សំចំនួនកែវដែលភ្ញៀវបានទិញ។ ពេលទិញគ្រប់ <b>១០ កែវ</b> ប្រព័ន្ធនឹងលោតដំណឹងឱ្យអ្នកចុចផ្តល់ Free ១ កែវជូនភ្ញៀវភ្លាមៗ។</p>
+            <h3 class="font-bold text-[#4a2c18]">៣. ប្រព័ន្ធការពារ PIN ពេលលុបវិក្កយបត្រ</h3>
+            <p class="text-stone-600">ដើម្បីការពារការលុបប្រវត្តិលក់ថ្ងៃនេះដោយច្រឡំ ឬគ្មានការអនុញ្ញាត ពេលចុចធុងសំរាមលុបវិក្កយបត្រ ប្រព័ន្ធនឹងសួររកលេខកូដ <b>PIN</b> (លំនាំដើមគឺ <b>1234</b>)។ អ្នកអាចប្តូរ PIN ថ្មីបានក្នុងផ្ទាំង <b>«៤. មុខទំនិញ & ស្តុក»</b>។</p>
           </div>
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
-            <h3 class="font-bold text-[#4a2c18]">៤. ចំណាយ និងរបាយការណ៍សរុបប្រចាំថ្ងៃ</h3>
-            <p class="text-stone-600">កត់ត្រាចំណាយក្នុងផ្ទាំង <b>«២. ចំណាយ»</b> រួចពិនិត្យចំណូល ចំណាយ ប្រាក់ចំណេញ និងចំនួនកែវ Free ក្នុងផ្ទាំង <b>«៣. សរុបប្រចាំថ្ងៃ»</b>។</p>
+            <h3 class="font-bold text-[#4a2c18]">៤. ប៊ូតុង FREE & ចំណាយប្រចាំថ្ងៃ</h3>
+            <p class="text-stone-600">ចុច <b>«FREE»</b> ក្នុងបញ្ជីកុម្ម៉ង់ដើម្បីកត់ត្រាការជូនភ្ញៀវ ឬបុគ្គលិកពិសា និងកត់ត្រាចំណាយក្នុងផ្ទាំង <b>«២. ចំណាយ»</b>។</p>
           </div>
         </div>
       </div>
@@ -535,7 +574,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">ព័ត៌មានបន្ថែម / ឈ្មោះអ្នកទទួល (ស្រេចចិត្ត)៖</label>
-          <input type="text" id="free-reason-note" placeholder="ឧ. បងសុខា, គ្រប់ 10 កែវ..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-700">
+          <input type="text" id="free-reason-note" placeholder="ឧ. បងសុខា..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-700">
         </div>
       </div>
 
@@ -576,7 +615,6 @@
     // 2. STATE & CONSTANTS
     // =========================================================================
     const EXCHANGE_RATE = 4100;
-    const LOYALTY_TARGET = 10;
     const DEFAULT_CATEGORIES = [
       'កាហ្វេ',
       'តែ / ម៉ាត់ឆា',
@@ -587,6 +625,8 @@
       'នំ / ផ្សេងៗ'
     ];
 
+    let loyaltyTarget = 10;
+    let deletePin = '1234';
     let menuItems = {};
     let customCategories = {};
     let stockItems = {};
@@ -614,7 +654,6 @@
       document.getElementById('exp-date').value = todayStr;
       document.getElementById('exp-filter-date').value = todayStr;
       document.getElementById('summary-date').value = todayStr;
-      document.getElementById('loyalty-target-label').textContent = LOYALTY_TARGET;
 
       // Monitor Connection
       db.ref('.info/connected').on('value', (snap) => {
@@ -627,6 +666,16 @@
           dot.className = "w-2 h-2 rounded-full bg-red-400 animate-pulse";
           text.textContent = "ដាច់ការភ្ជាប់";
         }
+      });
+
+      // Listen to Settings (Loyalty Target & Delete PIN)
+      db.ref('settings').on('value', (snap) => {
+        const s = snap.val() || {};
+        loyaltyTarget = parseInt(s.loyaltyTarget, 10) > 0 ? parseInt(s.loyaltyTarget, 10) : 10;
+        deletePin = s.deletePin ? String(s.deletePin) : '1234';
+        document.getElementById('loyalty-target-label').textContent = loyaltyTarget;
+        document.getElementById('setting-loyalty-target').value = loyaltyTarget;
+        checkCustomerLoyalty();
       });
 
       // Listen to Categories
@@ -647,6 +696,8 @@
       db.ref('stock').on('value', (snap) => {
         stockItems = snap.val() || {};
         renderStockManageList();
+        syncStockLinkDropdown();
+        renderMenuManageList();
       });
 
       // Listen to Sales
@@ -671,7 +722,33 @@
     });
 
     // =========================================================================
-    // 4. NAVIGATION & HELPERS
+    // 4. SETTINGS FUNCTIONS
+    // =========================================================================
+    function saveLoyaltyTarget() {
+      const val = parseInt(document.getElementById('setting-loyalty-target').value, 10);
+      if (isNaN(val) || val < 1) {
+        showToast('សូមបញ្ចូលចំនួនកែវយ៉ាងតិច 1!');
+        return;
+      }
+      db.ref('settings/loyaltyTarget').set(val).then(() => {
+        showToast(`បានកំណត់ចំនួនកែវ Free ជា ${val} កែវ!`);
+      });
+    }
+
+    function saveDeletePin() {
+      const newPin = document.getElementById('setting-delete-pin').value.trim();
+      if (!newPin || newPin.length < 3) {
+        showToast('សូមបញ្ចូលលេខកូដ PIN យ៉ាងតិច ៣ ខ្ទង់!');
+        return;
+      }
+      db.ref('settings/deletePin').set(newPin).then(() => {
+        document.getElementById('setting-delete-pin').value = '';
+        showToast('បានប្តូរលេខកូដ PIN រួចរាល់!');
+      });
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & HELPERS
     // =========================================================================
     function switchTab(tabName) {
       document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
@@ -736,8 +813,20 @@
       }
     }
 
+    function syncStockLinkDropdown() {
+      const sel = document.getElementById('menu-stock-link');
+      const currentVal = sel.value;
+      sel.innerHTML = `<option value="">-- មិនកាត់ស្តុក --</option>` +
+        Object.entries(stockItems).map(([id, item]) =>
+          `<option value="${id}">${item.name} (សល់ ${item.qty} ${item.unit})</option>`
+        ).join('');
+      if (currentVal && stockItems[currentVal]) {
+        sel.value = currentVal;
+      }
+    }
+
     // =========================================================================
-    // 5. TAB 1: POS, LOYALTY, FREE BUTTON & CART LOGIC
+    // 6. TAB 1: POS, LOYALTY, FREE BUTTON & AUTO STOCK DEDUCTION
     // =========================================================================
     function renderPosMenu() {
       const grid = document.getElementById('pos-menu-grid');
@@ -800,7 +889,9 @@
           price: Number(item.price),
           qty: 1,
           isFree: false,
-          freeReason: ''
+          freeReason: '',
+          stockId: item.stockId || '',
+          stockDeduct: Number(item.stockDeduct || 1)
         });
       }
       renderCart();
@@ -832,7 +923,7 @@
       document.getElementById('free-reason-note').value = '';
 
       const phone = normalizePhone(document.getElementById('customer-phone').value);
-      if (phone && customersData[phone] && (customersData[phone].points || 0) >= LOYALTY_TARGET) {
+      if (phone && customersData[phone] && (customersData[phone].points || 0) >= loyaltyTarget) {
         document.getElementById('free-reason-select').value = 'ភ្ញៀវប្រចាំទិញគ្រប់ចំនួនដង (Loyalty)';
       }
 
@@ -849,8 +940,7 @@
     }
 
     function toggleFreeCustomInput() {
-      const sel = document.getElementById('free-reason-select').value;
-      if (sel === 'ផ្សេងៗ') {
+      if (document.getElementById('free-reason-select').value === 'ផ្សេងៗ') {
         document.getElementById('free-reason-note').focus();
       }
     }
@@ -896,18 +986,18 @@
       const totalBought = cust ? (cust.totalBought || 0) : 0;
       const totalRedeemed = cust ? (cust.totalRedeemed || 0) : 0;
 
-      if (currentPoints >= LOYALTY_TARGET) {
+      if (currentPoints >= loyaltyTarget) {
         box.innerHTML = `
           <div class="p-2 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 flex items-center justify-between gap-2">
-            <span>🎉 <b>គ្រប់ ${currentPoints}/${LOYALTY_TARGET} កែវហើយ!</b> អាចចុច <b>FREE</b> ជូនភ្ញៀវបាន 1 កែវ</span>
+            <span>🎉 <b>គ្រប់ ${currentPoints}/${loyaltyTarget} កែវហើយ!</b> អាចចុច <b>FREE</b> ជូនភ្ញៀវបាន 1 កែវ</span>
             <span class="text-[11px] bg-emerald-700 text-white px-2 py-0.5 rounded-full shrink-0">Free រួច៖ ${totalRedeemed}</span>
           </div>
         `;
       } else {
         box.innerHTML = `
           <div class="flex items-center justify-between text-amber-900 bg-white/80 px-2.5 py-1.5 rounded-lg border border-amber-200">
-            <span>ភ្ញៀវសន្សំបាន៖ <b class="text-emerald-700">${currentPoints} / ${LOYALTY_TARGET} កែវ</b> (ទិញសរុប ${totalBought} កែវ)</span>
-            <span class="text-[11px] text-stone-500">នៅខ្វះ ${LOYALTY_TARGET - currentPoints} កែវ</span>
+            <span>ភ្ញៀវសន្សំបាន៖ <b class="text-emerald-700">${currentPoints} / ${loyaltyTarget} កែវ</b> (ទិញសរុប ${totalBought} កែវ)</span>
+            <span class="text-[11px] text-stone-500">នៅខ្វះ ${loyaltyTarget - currentPoints} កែវ</span>
           </div>
         `;
       }
@@ -1001,13 +1091,35 @@
 
       db.ref('sales').push(orderRecord)
         .then(() => {
+          // 1. AUTO-DEDUCT LINKED STOCK
+          const stockUpdates = {};
+          const stockTotalsToDeduct = {};
+
+          cart.forEach(item => {
+            if (item.stockId && stockItems[item.stockId]) {
+              const deductAmt = Number(item.stockDeduct || 1) * Number(item.qty || 1);
+              stockTotalsToDeduct[item.stockId] = (stockTotalsToDeduct[item.stockId] || 0) + deductAmt;
+            }
+          });
+
+          Object.entries(stockTotalsToDeduct).forEach(([stockId, amt]) => {
+            const currentQty = Number(stockItems[stockId].qty || 0);
+            stockUpdates[`stock/${stockId}/qty`] = Number(Math.max(0, currentQty - amt).toFixed(2));
+            stockUpdates[`stock/${stockId}/updatedAt`] = todayStr;
+          });
+
+          if (Object.keys(stockUpdates).length > 0) {
+            db.ref().update(stockUpdates);
+          }
+
+          // 2. UPDATE CUSTOMER LOYALTY POINTS
           if (phone && phone.length >= 6) {
             const cust = customersData[phone] || { points: 0, totalBought: 0, totalRedeemed: 0 };
             let newPoints = (cust.points || 0) + paidCups;
             let newRedeemed = cust.totalRedeemed || 0;
 
-            if (freeCups > 0 && newPoints >= LOYALTY_TARGET) {
-              newPoints = Math.max(0, newPoints - (LOYALTY_TARGET * freeCups));
+            if (freeCups > 0 && newPoints >= loyaltyTarget) {
+              newPoints = Math.max(0, newPoints - (loyaltyTarget * freeCups));
               newRedeemed += freeCups;
             }
 
@@ -1020,7 +1132,7 @@
             });
           }
 
-          showToast('រក្សាទុកការលក់ជោគជ័យ!');
+          showToast('រក្សាទុកការលក់ និងកាត់ស្តុកជោគជ័យ!');
           clearCart();
           clearCustomerPhone();
         })
@@ -1061,7 +1173,7 @@
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span class="font-bold text-sm text-emerald-700">${formatUSD(order.total)}</span>
-              <button onclick="deleteSale('${id}')" class="p-1.5 text-stone-400 hover:text-red-600 rounded-lg">
+              <button onclick="deleteSale('${id}')" class="p-1.5 text-stone-400 hover:text-red-600 rounded-lg" title="លុបវិក្កយបត្រ (ត្រូវការ PIN)">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1072,13 +1184,20 @@
     }
 
     function deleteSale(id) {
+      const enteredPin = prompt('សូមបញ្ចូលលេខកូដ PIN ដើម្បីលុបវិក្កយបត្រនេះ៖');
+      if (enteredPin === null) return;
+      if (enteredPin !== deletePin) {
+        alert('លេខកូដ PIN មិនត្រឹមត្រូវទេ! មិនអាចលុបបានឡើយ។');
+        return;
+      }
+
       if (confirm('តើអ្នកពិតជាចង់លុបវិក្កយបត្រនេះមែនទេ?')) {
         db.ref(`sales/${id}`).remove().then(() => showToast('បានលុបវិក្កយបត្ររួចរាល់'));
       }
     }
 
     // =========================================================================
-    // 6. TAB 2: EXPENSES LOGIC
+    // 7. TAB 2: EXPENSES LOGIC
     // =========================================================================
     function addExpense(e) {
       e.preventDefault();
@@ -1142,7 +1261,7 @@
     }
 
     // =========================================================================
-    // 7. TAB 3: DAILY SUMMARY LOGIC
+    // 8. TAB 3: DAILY SUMMARY LOGIC
     // =========================================================================
     function renderSummary() {
       const targetDate = document.getElementById('summary-date').value || todayStr;
@@ -1222,7 +1341,7 @@
     }
 
     // =========================================================================
-    // 8. TAB 4: MENU & CATEGORY MANAGEMENT LOGIC
+    // 9. TAB 4: MENU & CATEGORY MANAGEMENT LOGIC
     // =========================================================================
     function saveMenuItem(e) {
       e.preventDefault();
@@ -1230,10 +1349,18 @@
       const name = document.getElementById('menu-name').value.trim();
       const price = parseFloat(document.getElementById('menu-price').value);
       const category = document.getElementById('menu-category').value.trim();
+      const stockId = document.getElementById('menu-stock-link').value;
+      const stockDeduct = parseFloat(document.getElementById('menu-stock-deduct').value) || 1;
 
       if (!name || isNaN(price) || price <= 0 || !category) return;
 
-      const payload = { name, price: Number(price.toFixed(2)), category };
+      const payload = {
+        name,
+        price: Number(price.toFixed(2)),
+        category,
+        stockId: stockId || '',
+        stockDeduct: stockId ? Number(stockDeduct) : 0
+      };
 
       if (editId) {
         db.ref(`menu/${editId}`).update(payload).then(() => {
@@ -1255,6 +1382,8 @@
       document.getElementById('menu-name').value = item.name;
       document.getElementById('menu-price').value = item.price;
       document.getElementById('menu-category').value = item.category || 'កាហ្វេ';
+      document.getElementById('menu-stock-link').value = item.stockId || '';
+      document.getElementById('menu-stock-deduct').value = item.stockDeduct || 1;
       document.getElementById('btn-save-menu').textContent = 'ធ្វើបច្ចុប្បន្នភាព';
       document.getElementById('btn-cancel-menu').classList.remove('hidden');
     }
@@ -1263,11 +1392,12 @@
       document.getElementById('menu-edit-id').value = '';
       document.getElementById('menu-name').value = '';
       document.getElementById('menu-price').value = '';
+      document.getElementById('menu-stock-link').value = '';
+      document.getElementById('menu-stock-deduct').value = 1;
       document.getElementById('btn-save-menu').textContent = 'រក្សាទុកមុខទំនិញ';
       document.getElementById('btn-cancel-menu').classList.add('hidden');
     }
 
-    // Category Manager (Add New OR Edit Old)
     function onSelectOldCategory() {
       const oldCat = document.getElementById('old-cat-select').value;
       const input = document.getElementById('new-cat-name');
@@ -1294,7 +1424,6 @@
         return;
       }
 
-      // Case 1: Add brand new category
       if (!oldCat) {
         const existing = getAllCategoriesList();
         if (existing.includes(newCat)) {
@@ -1313,19 +1442,14 @@
         return;
       }
 
-      // Case 2: Rename existing category
       if (oldCat === newCat) return;
 
       const updates = {};
       Object.entries(menuItems).forEach(([id, item]) => {
-        if (item.category === oldCat) {
-          updates[`menu/${id}/category`] = newCat;
-        }
+        if (item.category === oldCat) updates[`menu/${id}/category`] = newCat;
       });
       Object.entries(customCategories).forEach(([id, catName]) => {
-        if (catName === oldCat) {
-          updates[`categories/${id}`] = newCat;
-        }
+        if (catName === oldCat) updates[`categories/${id}`] = newCat;
       });
 
       if (Object.keys(updates).length === 0) {
@@ -1381,23 +1505,31 @@
         return;
       }
 
-      list.innerHTML = entries.map(([id, item]) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-stone-200 bg-stone-50/60">
-          <div>
-            <span class="text-[11px] font-semibold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md khmer">${item.category || 'ភេសជ្ជៈ'}</span>
-            <p class="font-bold text-sm text-stone-800 mt-1 khmer">${item.name}</p>
+      list.innerHTML = entries.map(([id, item]) => {
+        const linkedStock = item.stockId && stockItems[item.stockId]
+          ? `<span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md khmer ml-1">កាត់ស្តុក៖ ${stockItems[item.stockId].name} (-${item.stockDeduct || 1})</span>`
+          : '';
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-stone-200 bg-stone-50/60">
+            <div>
+              <div class="flex flex-wrap items-center">
+                <span class="text-[11px] font-semibold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md khmer">${item.category || 'ភេសជ្ជៈ'}</span>
+                ${linkedStock}
+              </div>
+              <p class="font-bold text-sm text-stone-800 mt-1 khmer">${item.name}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-bold text-emerald-700 text-sm mr-2">${formatUSD(item.price)}</span>
+              <button onclick="editMenuItem('${id}')" class="p-2 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-amber-700">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteMenuItem('${id}')" class="p-2 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-red-600">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-emerald-700 text-sm mr-2">${formatUSD(item.price)}</span>
-            <button onclick="editMenuItem('${id}')" class="p-2 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-amber-700">
-              <i data-lucide="pencil" class="w-4 h-4"></i>
-            </button>
-            <button onclick="deleteMenuItem('${id}')" class="p-2 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-red-600">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       lucide.createIcons();
     }
 
@@ -1415,7 +1547,7 @@
     }
 
     // =========================================================================
-    // 9. TAB 4B: STOCK INVENTORY LOGIC
+    // 10. TAB 4B: STOCK INVENTORY LOGIC
     // =========================================================================
     function saveStockItem(e) {
       e.preventDefault();
