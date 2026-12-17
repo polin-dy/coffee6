@@ -345,20 +345,7 @@
             រក្សាទុក
           </button>
         </div>
-
-        <div class="flex items-end gap-2">
-          <div class="flex-1">
-            <label class="block text-xs font-bold text-[#3b2212] mb-1 khmer flex items-center gap-1.5">
-              <i data-lucide="lock" class="w-4 h-4 text-stone-700"></i> លេខកូដ PIN សម្រាប់លុបប្រវត្តិលក់ថ្ងៃនេះ (លំនាំដើម: 1234)
-            </label>
-            <input type="password" id="setting-delete-pin" maxlength="8" placeholder="បញ្ចូល PIN ថ្មី..." class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-amber-700">
-          </div>
-          <button onclick="saveDeletePin()" class="bg-[#4a2c18] hover:bg-[#3b2212] text-white font-bold px-4 py-2 rounded-xl text-sm khmer btn-tap">
-            ប្តូរ PIN
-          </button>
-        </div>
-      </div>
-      
+        
       <!-- PART A: SELLING MENU ITEMS & CATEGORY MANAGER -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
         <!-- Add / Edit Product -->
@@ -536,7 +523,7 @@
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
             <h3 class="font-bold text-[#4a2c18]">៣. ប្រព័ន្ធការពារ PIN ពេលលុបវិក្កយបត្រ</h3>
-            <p class="text-stone-600">ដើម្បីការពារការលុបប្រវត្តិលក់ថ្ងៃនេះដោយច្រឡំ ឬគ្មានការអនុញ្ញាត ពេលចុចធុងសំរាមលុបវិក្កយបត្រ ប្រព័ន្ធនឹងសួររកលេខកូដ <b>PIN</b> (លំនាំដើមគឺ <b>1234</b>)។ អ្នកអាចប្តូរ PIN ថ្មីបានក្នុងផ្ទាំង <b>«៤. មុខទំនិញ & ស្តុក»</b>។</p>
+            <p class="text-stone-600">ដើម្បីការពារការលុបប្រវត្តិលក់ថ្ងៃនេះដោយច្រឡំ ឬគ្មានការអនុញ្ញាត ពេលចុចធុងសំរាមលុបវិក្កយបត្រ ប្រព័ន្ធនឹងសួររកលេខកូដ <b>PIN</b> ។ អ្នកអាចប្តូរ PIN ថ្មីបានក្នុងផ្ទាំង <b>«៤. មុខទំនិញ & ស្តុក»</b>។</p>
           </div>
 
           <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
@@ -732,18 +719,6 @@
       }
       db.ref('settings/loyaltyTarget').set(val).then(() => {
         showToast(`បានកំណត់ចំនួនកែវ Free ជា ${val} កែវ!`);
-      });
-    }
-
-    function saveDeletePin() {
-      const newPin = document.getElementById('setting-delete-pin').value.trim();
-      if (!newPin || newPin.length < 3) {
-        showToast('សូមបញ្ចូលលេខកូដ PIN យ៉ាងតិច ៣ ខ្ទង់!');
-        return;
-      }
-      db.ref('settings/deletePin').set(newPin).then(() => {
-        document.getElementById('setting-delete-pin').value = '';
-        showToast('បានប្តូរលេខកូដ PIN រួចរាល់!');
       });
     }
 
